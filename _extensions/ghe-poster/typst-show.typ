@@ -5,7 +5,7 @@ $endif$
 $if(by-author)$
   authors: (
 $for(by-author)$
-    (name: [$it.name.literal$], affiliation: [$for(it.affiliations)$$it.name$$sep$, $endfor$]),
+    (name: [$it.name.literal$], affiliation: $if(it.affiliations)$[$for(it.affiliations)$$it.name$$sep$, $endfor$]$else$none$endif$),
 $endfor$
   ),
 $endif$

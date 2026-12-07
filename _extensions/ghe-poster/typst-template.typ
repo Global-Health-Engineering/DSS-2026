@@ -89,12 +89,13 @@
     text(size: 33pt, weight: "bold", fill: ink, it.body))
 
   // Header: title, authors and affiliations on the left, logos on the right
-  let affiliations = authors.map(a => a.affiliation).dedup()
+  // An author without an affiliation gets no superscript
+  let affiliations = authors.map(a => a.affiliation).filter(a => a != none).dedup()
   grid(columns: (1fr, auto), column-gutter: 16mm, align: (left + horizon, right + horizon),
     [
       #text(size: 80pt, weight: "bold", fill: navy, par(leading: 0.28em, title))
       #v(1mm)
-      #text(size: 34pt, authors.map(a => [#a.name#super[#(affiliations.position(x => x == a.affiliation) + 1)]]).join(", ")) \
+      #text(size: 34pt, authors.map(a => if a.affiliation == none { a.name } else [#a.name#super[#(affiliations.position(x => x == a.affiliation) + 1)]]).join(", ")) \
       #text(size: 25pt, fill: ink2, {
         affiliations.enumerate().map(((i, a)) => [#super[#(i + 1)]#a]).join([ · ])
         if event != none [ · #event]
