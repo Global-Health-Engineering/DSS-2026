@@ -1,0 +1,54 @@
+---
+title: "Poster proposal: ETH Zurich Data Stewardship Symposium 2026"
+format:
+  docx:
+    toc: false
+---
+
+**Title:** Five years of research metadata: what a data steward can learn
+from measuring their own group
+
+**Format:** Poster 
+
+**Presenters:** Adriana Clavijo Daza (ETH Zürich)
+
+**Authors:** Adriana Clavijo Daza, Lars Schöbitz, Colin Walder, Elizabeth
+Tilley (ETH Zürich)
+
+**Keywords:** data stewardship, research intelligence, metadata, automation,
+impact measurement
+
+**Repository:** https://github.com/Global-Health-Engineering/ghedata-code
+
+---
+
+## Abstract
+
+This poster turns to a recent effort to collect, automate and reuse research
+metadata at the Global Health Engineering (GHE) group at ETH Zurich.
+
+Through the open `ghedata` package, GHE assembles research metadata from many
+sources: student supervision records, GitHub, Zenodo, the ETH Research
+Collection, LinkedIn post analytics, Plausible web statistics and a team
+computational-competencies survey. We map each source to its provenance and
+to how far its collection can be automated, distinguishing scripted fetches
+from records that still need manual stewardship.
+
+The poster then explores what such metadata could reveal: patterns in
+student supervision, software releases and dataset publication over the
+years, alongside ways to gauge research impact beyond citations. Because many
+outputs, such as theses, datasets and software, reach practitioners, NGOs and
+policymakers who rarely cite formally, sources like downloads in the Research
+Collection, audience reach on LinkedIn, GitHub activity and website traffic
+may surface visibility that citation counts miss.
+
+We also ask how such metadata could inform decisions by group leaders, moving
+research intelligence from dashboard towards action. Visitors leave with a
+transferable template of which sources to track, how to automate their
+collection and how to turn metadata into evidence, plus a link to the open
+repository so they can adapt the approach in their own teams.
+
+By making both the data and the code public under CC-BY, we offer data
+stewards and researchers a practical, reusable model for measuring the impact
+and value of stewardship services and for turning everyday research metadata
+into evidence for decisions.
