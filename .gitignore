@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+
+# Quarto
+/.quarto/
+**/*.quarto_ipynb
+*_cache/
+*_files/
+
+# Editors / tools
+.vscode/
+.claude/settings.local.json
+
+# Office lock files
+~$*
