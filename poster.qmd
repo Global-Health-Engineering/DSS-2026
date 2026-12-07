@@ -1,145 +1,42 @@
 ---
-# A0 portrait poster, rendered to PDF with Typst: quarto render poster/poster.qmd
-# PREVIEW: all running text is lorem ipsum and all plots use the penguins toy data.
-lang: en
-format:
-  typst:
-    papersize: a0
-    margin:
-      x: 28mm
-      y: 26mm
-    mainfont: "Helvetica Neue"
-    fontsize: 29pt
-    fig-format: svg
-execute:
-  echo: false
-  warning: false
-  message: false
-knitr:
-  opts_chunk:
-    dev: svglite
+# A0 portrait poster. Render with: quarto render poster.qmd
+# The layout lives in _extensions/ghe-poster (Typst template and Lua filter).
+title: "Research Intelligence: what a data steward can learn from measuring their own group"
+author:
+  - name: Adriana Clavijo Daza
+    affiliations: "Global Health Engineering, ETH Zurich"
+  - name: Lars Schöbitz
+    affiliations: "Global Health Engineering, ETH Zurich"
+  - name: Colin Walder
+    affiliations: "No affiliation"
+  - name: Elizabeth Tilley
+    affiliations: "Global Health Engineering, ETH Zurich"
+event: "Data Stewardship Symposium, 9 December 2026"
+takeaway: "Citations are too shallow to guide real decisions. Groups need Research Intelligence, which means collecting and analyzing data across the full lifecycle of their research."
+logos:
+  - path: img/eth-logo.svg
+    width: 105mm
+  - path: img/ghe-logo.svg
+    height: 70mm
+contact: "ghe.ethz.ch · Licence: CC BY 4.0"
+footer-note: "Data Stewardship Symposium, 9 December 2026"
+format: ghe-poster-typst
 ---
-
-```{=typst}
-// ---- Colours and building blocks -------------------------------------------
-#let navy = rgb("#0f2a4a")
-#let accent = rgb("#257de0")
-#let ink = rgb("#191919")
-#let ink2 = rgb("#666666")
-#let tint = rgb("#f2f5f9")
-#let hair = rgb("#c9d1dc")
-#let gap = 11mm
-
-#set page(numbering: none)
-#set text(fill: ink, hyphenate: false, fallback: true, font: ("Helvetica Neue", "Arial"))
-#set par(justify: false, leading: 0.6em, spacing: 0.85em)
-
-// Section titles (#) and finding titles (##)
-#show heading.where(level: 1): it => block(above: 0pt, below: 8mm,
-  text(size: 46pt, weight: "bold", fill: navy, it.body))
-#show heading.where(level: 2): it => block(above: 0pt, below: 5mm,
-  text(size: 33pt, weight: "bold", fill: ink, it.body))
-
-// The one-sentence takeaway under the title
-#let takeaway(body) = block(width: 100%, fill: navy, inset: (x: 16mm, y: 12mm),
-  text(size: 52pt, weight: "medium", fill: white, body))
-
-// Plot captions: this is where each plot's limitation goes
-#let note(body) = block(above: 4mm, below: 5mm, text(size: 22pt, fill: ink2, body))
-
-// Tinted panel
-#let panel(body) = block(width: 100%, fill: tint, inset: 13mm, body)
-
-// Diagram pieces
-#let chip(body) = box(width: 100%, inset: (x: 5mm, y: 4.5mm), fill: white,
-  stroke: 1.2pt + hair, radius: 2mm, align(center, text(size: 25pt, body)))
-#let arrow = text(size: 54pt, fill: ink2, sym.arrow.r)
-
-// Numbered step for "How to do it in your group"
-#let step(n, title, body) = [
-  #box(width: 17mm, height: 17mm, radius: 50%, fill: accent,
-    align(center + horizon, text(size: 30pt, weight: "bold", fill: white, n)))
-  #v(1mm)
-  #text(weight: "bold", title)
-
-  #text(size: 25pt, body)
-]
-
-// ---- Header ----------------------------------------------------------------
-#grid(columns: (1fr, auto), column-gutter: 16mm, align: (left + horizon, right + horizon),
-  [
-    #text(size: 80pt, weight: "bold", fill: navy, par(leading: 0.28em)[
-      Research metadata: what a data steward can learn from measuring their own group])
-    #v(1mm)
-    #text(size: 34pt)[Author One#super[1], Author Two#super[1]] \
-    #text(size: 25pt, fill: ink2)[#super[1]Global Health Engineering, ETH Zurich · Data Stewardship Symposium, 9 December 2026]
-  ],
-  stack(spacing: 2mm,
-    image("img/eth-logo.svg", width: 105mm),
-    image("img/ghe-logo.svg", height: 70mm),
-  ),
-)
-#v(gap - 4mm)
-
-// ---- 1 Takeaway ------------------------------------------------------------
-#takeaway[
-```
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.
-
-```{=typst}
-]
-#v(gap - 4mm)
-
-// ---- 2 Why measure | 3 What and how to measure ------------------------------
-#grid(columns: (1fr, 1.35fr), column-gutter: gap, inset: 13mm, fill: tint,
-[
-```
-
-# Why measure
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-
--   Ut enim ad minim veniam, quis nostrud exercitation ullamco.
--   Duis aute irure dolor in reprehenderit in voluptate velit.
--   Excepteur sint occaecat cupidatat non proident.
-
-```{=typst}
-],
-[
-```
-
-# What and how to measure
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
-
-```{=typst}
-  #v(3mm)
-  #grid(columns: (1fr, auto, 1.1fr, auto, 1fr), column-gutter: 5mm, align: center + horizon,
-    stack(spacing: 3mm, chip[People], chip[Outputs], chip[Proposals], chip[GitHub], chip[Zenodo]),
-    arrow,
-    box(width: 100%, fill: navy, inset: (x: 6mm, y: 12mm), radius: 2mm,
-      align(center, text(fill: white)[#text(size: 34pt, weight: "bold")[ghedata] \ #text(size: 24pt)[R package, one table per source]])),
-    arrow,
-    stack(spacing: 3mm, chip[Plots], chip[Indicators]),
-  )
-],
-)
-#v(gap)
-```
 
 ```{r}
 #| label: setup
-library(ggplot2)
+library(ghedata)
 library(dplyr)
-
-# TOY DATA: datasets::penguins (R >= 4.5) stands in for the ghedata tables.
-toy <- datasets::penguins
+library(tidyr)
+library(ggplot2)
 
 # Fixed categorical order, validated for colour-vision deficiency
-pal <- c(Adelie = "#257de0", Chinstrap = "#f47230", Gentoo = "#00b894")
+pal <- c(blue = "#257de0", orange = "#f47230", aqua = "#00b894",
+         yellow = "#f2a600", magenta = "#ee7fac", green = "#008a17")
+grey_other <- "#b5b5b5"
 ink <- "#191919"
 ink2 <- "#666666"
+lab_size <- 4.6  # text inside plots, prints at about 26 pt
 
 # Figures are drawn at half size and scaled 2x on the poster,
 # so base_size 14 prints at about 28 pt.
@@ -162,137 +59,185 @@ theme_poster <- function(base_size = 14) {
     )
 }
 theme_set(theme_poster())
+update_geom_defaults("text", list(family = "Helvetica Neue"))
+
+# S1: student projects started per year
+students <- people |>
+  filter(degree %in% c("bsc", "msc", "phd")) |>
+  mutate(kind = case_when(
+    degree == "bsc" ~ "BSc thesis",
+    degree == "msc" & type == "thesis" ~ "MSc thesis",
+    degree == "msc" ~ "MSc semester project or case study",
+    degree == "phd" ~ "PhD"),
+    kind = factor(kind, levels = c("BSc thesis", "MSc thesis",
+                                   "MSc semester project or case study", "PhD")))
+s1_tot <- count(students, year)
+
+# P1: funding proposals per year by outcome
+p1 <- proposals |>
+  mutate(outcome = recode(status, accepted = "Accepted", rejected = "Rejected",
+                          submitted = "Awaiting answer", withdrawn = "Withdrawn"),
+         outcome = factor(outcome, levels = c("Withdrawn", "Awaiting answer", "Rejected", "Accepted")))
+p1_tot <- count(p1, submitted_year)
+steward <- filter(p1, lead_data_steward)
+
+# G6: commits by group member, and who took a workshop
+g6 <- github_commits_by_person |>
+  mutate(role = recode(workshop, participant = "Took a workshop",
+                       trainer = "Ran the workshops", none = NA_character_))
+g6_part <- filter(g6, workshop == "participant")
+g6_zero <- filter(g6, commits == 0)
+g6_top <- max(g6$commits)
 ```
+
+:::: {.cols .tinted widths="1,1.35"}
+::: {.col}
+# Why measure
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+-   Ut enim ad minim veniam, quis nostrud exercitation ullamco.
+-   Duis aute irure dolor in reprehenderit in voluptate velit.
+-   Excepteur sint occaecat cupidatat non proident.
+:::
+
+::: {.col}
+# What and how to measure
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+
+::: {.flow sources="People, Outputs, Proposals, GitHub, Zenodo" hub="ghedata" hub-note="R package, one table per source" outputs="Plots, Indicators"}
+:::
+:::
+::::
 
 # Insights
 
-## Lorem ipsum dolor sit amet, consectetur adipiscing elit
+:::: {.cols}
+::: {.col}
+## Student projects grew from `r s1_tot$n[s1_tot$year == 2022]` in 2022 to `r s1_tot$n[s1_tot$year == 2025]` in 2025
 
 ```{r}
-#| label: plot-centre
-#| fig-width: 14.5
-#| fig-height: 4.3
+#| label: plot-s1
+#| fig-width: 7
+#| fig-height: 4.1
 #| out-width: 100%
-ggplot(toy, aes(flipper_len, body_mass)) +
-  geom_point(data = select(toy, -species), colour = "#dcdcdc", size = 1.6, na.rm = TRUE) +
-  geom_point(aes(fill = species), shape = 21, colour = "white", stroke = 0.4,
-             size = 2.8, show.legend = FALSE, na.rm = TRUE) +
-  facet_wrap(~species) +
-  scale_fill_manual(values = pal) +
-  scale_y_continuous(labels = scales::label_comma()) +
-  labs(x = "Flipper length (mm)", y = "Body mass (g)") +
-  theme(panel.spacing.x = unit(18, "pt"))
+students |>
+  count(year, kind) |>
+  ggplot(aes(year, n)) +
+  geom_col(aes(fill = kind), colour = "white", linewidth = 0.8, width = 0.7) +
+  geom_text(data = s1_tot, aes(label = n), vjust = -0.5, colour = ink, size = lab_size) +
+  scale_fill_manual(values = unname(pal[1:4])) +
+  scale_x_continuous(breaks = 2021:2026) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+  labs(x = NULL, y = "Projects started") +
+  guides(fill = guide_legend(nrow = 2, byrow = TRUE))
 ```
 
-```{=typst}
-#note[
+::: {.note}
+Source: ghedata, table people. Counts projects started, not completed. 2026 is a partial year (to November).
+:::
+
+**What we changed:** duis aute irure dolor in reprehenderit in voluptate velit esse cillum.
+:::
+
+::: {.col}
+## `r sum(p1$status == "accepted")` of `r nrow(p1)` proposals accepted, including all `r nrow(steward)` led by the data steward
+
+```{r}
+#| label: plot-p1
+#| fig-width: 7
+#| fig-height: 4.1
+#| out-width: 100%
+p1 |>
+  count(submitted_year, outcome) |>
+  ggplot(aes(submitted_year, n)) +
+  geom_col(aes(fill = outcome), colour = "white", linewidth = 0.8, width = 0.7) +
+  geom_text(data = p1_tot, aes(label = n), vjust = -0.5, colour = ink, size = lab_size) +
+  scale_fill_manual(values = c(Accepted = pal[["blue"]], Rejected = grey_other,
+                               `Awaiting answer` = pal[["yellow"]], Withdrawn = "#e3e3e3"),
+                    breaks = c("Accepted", "Rejected", "Awaiting answer", "Withdrawn")) +
+  scale_x_continuous(breaks = 2021:2026) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+  labs(x = "Year submitted", y = "Proposals") +
+  guides(fill = guide_legend(nrow = 2, byrow = TRUE))
 ```
 
-Toy data (Palmer penguins), not group data. Caveat for this plot goes here: lorem ipsum dolor sit amet, consectetur adipiscing elit.
+::: {.note}
+Source: ghedata, table proposals. `r sum(p1$status == "submitted")` proposals still await an answer. 2026 is a partial year (to November).
+:::
 
-```{=typst}
-]
+**What we changed:** excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.
+:::
+::::
+
+---
+
+## `r nrow(g6_zero)` of the `r nrow(g6_part)` people who took a workshop have no commit since
+
+```{r}
+#| label: plot-g6
+#| fig-width: 14.5
+#| fig-height: 4
+#| out-width: 100%
+g6 |>
+  transmute(person_rank,
+            `With a coding-agent trailer` = commits_assisted,
+            `Without an agent trailer` = commits - commits_assisted) |>
+  pivot_longer(-person_rank, names_to = "kind", values_to = "n") |>
+  mutate(kind = factor(kind, levels = c("With a coding-agent trailer", "Without an agent trailer"))) |>
+  ggplot(aes(person_rank, n)) +
+  geom_col(aes(fill = kind), width = 0.75) +
+  # Marker row under the axis: who took or ran a workshop
+  geom_point(data = filter(g6, !is.na(role)), aes(y = -0.06 * g6_top, shape = role),
+             colour = ink, size = 3.4) +
+  # No commit outside the workshops: an empty box where the bar would be
+  geom_point(data = g6_zero, aes(y = 0.025 * g6_top), shape = 22, fill = "white",
+             colour = ink2, size = 3.4, stroke = 0.6) +
+  annotate("text", x = mean(g6_zero$person_rank), y = 0.2 * g6_top,
+           label = paste0(nrow(g6_zero), " of ", nrow(g6_part), " participants:\nno commit since"),
+           colour = ink2, size = lab_size, lineheight = 0.95, family = "Helvetica Neue") +
+  annotate("text", x = 1.7, y = g6_top, hjust = 0, vjust = 1, colour = ink2, size = lab_size,
+           family = "Helvetica Neue",
+           label = paste0("The data steward: ", round(100 * g6_top / sum(g6$commits)), "% of all commits")) +
+  scale_fill_manual(values = c("With a coding-agent trailer" = pal[["orange"]],
+                               "Without an agent trailer" = pal[["blue"]])) +
+  scale_shape_manual(values = c("Took a workshop" = 16, "Ran the workshops" = 17)) +
+  scale_x_continuous(breaks = NULL, expand = expansion(add = 0.8)) +
+  scale_y_continuous(breaks = seq(0, 1500, 500), expand = expansion(mult = c(0.04, 0.05)),
+                     labels = scales::label_comma()) +
+  guides(fill = guide_legend(order = 1), shape = guide_legend(order = 2)) +
+  labs(x = "Group members, ranked by commits", y = "Commits") +
+  theme(legend.spacing.x = unit(18, "pt"))
 ```
+
+::: {.note}
+Source: ghedata, table github_commits_by_person, `r format(g6$first_month[1], "%B %Y")` to `r format(g6$last_month[1], "%B %Y")`. One bar per person; workshop exercises are not counted. A participant is a person with commits in a training organisation, so the Git and the agent workshops are not told apart. The agent trailer is optional.
+:::
 
 **What we changed:** ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
 
-```{=typst}
-#v(2mm)
-#line(length: 100%, stroke: 1.2pt + hair)
-#v(2mm)
-#grid(columns: (1fr, 1fr), column-gutter: 16mm,
-[
-```
-
-## Sed do eiusmod tempor incididunt ut labore
-
-```{r}
-#| label: plot-left
-#| fig-width: 7
-#| fig-height: 3.9
-#| out-width: 100%
-toy |>
-  count(year, species) |>
-  ggplot(aes(factor(year), n, fill = species)) +
-  geom_col(width = 0.55, colour = "white", linewidth = 0.8) +
-  scale_fill_manual(values = pal) +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
-  labs(x = NULL, y = "Penguins observed")
-```
-
-```{=typst}
-#note[
-```
-
-Toy data (Palmer penguins). Caveat: lorem ipsum dolor sit amet, consectetur adipiscing.
-
-```{=typst}
-]
-```
-
-**What we changed:** duis aute irure dolor in reprehenderit in voluptate velit esse cillum.
-
-```{=typst}
-],
-[
-```
-
-## Quis nostrud exercitation ullamco laboris nisi
-
-```{r}
-#| label: plot-right
-#| fig-width: 7
-#| fig-height: 3.9
-#| out-width: 100%
-trend <- toy |>
-  group_by(year, species) |>
-  summarise(bill = mean(bill_len, na.rm = TRUE), .groups = "drop")
-
-ggplot(trend, aes(year, bill, colour = species)) +
-  geom_line(linewidth = 1.1) +
-  geom_point(shape = 21, fill = "white", size = 2.8, stroke = 1.1) +
-  # Direct labels at the line ends; Chinstrap and Gentoo are nudged apart
-  geom_text(data = filter(trend, year == max(year)),
-            aes(label = species, vjust = c(Adelie = 0.5, Chinstrap = 0, Gentoo = 1)[as.character(species)]),
-            colour = ink, hjust = 0, nudge_x = 0.07, size = 4.6,
-            family = "Helvetica Neue") +
-  scale_colour_manual(values = pal) +
-  scale_x_continuous(breaks = 2007:2009, expand = expansion(mult = c(0.06, 0.24))) +
-  labs(x = NULL, y = "Mean bill length (mm)")
-```
-
-```{=typst}
-#note[
-```
-
-Toy data (Palmer penguins). Caveat: lorem ipsum dolor sit amet, consectetur adipiscing.
-
-```{=typst}
-]
-```
-
-**What we changed:** excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.
-
-```{=typst}
-],
-)
-#v(gap - 3mm)
-
-// ---- 5 How to do it in your group ------------------------------------------
-#panel[
-```
-
+::::: {.panel}
 # How to do it in your group
 
-```{=typst}
-#grid(columns: (1fr, 1fr, 1fr, 1fr, 82mm), column-gutter: 11mm,
-  step("1", "Lorem ipsum dolor")[Sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.],
-  step("2", "Ut enim ad minim")[Veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.],
-  step("3", "Duis aute irure")[Dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.],
-  step("4", "Excepteur sint")[Occaecat cupidatat non proident, sunt in culpa qui officia deserunt.],
-  align(center)[
-```
+:::: {.steps}
+::: {.step title="Lorem ipsum dolor"}
+Sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
+:::
 
+::: {.step title="Ut enim ad minim"}
+Veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.
+:::
+
+::: {.step title="Duis aute irure"}
+Dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.
+:::
+
+::: {.step title="Excepteur sint"}
+Occaecat cupidatat non proident, sunt in culpa qui officia deserunt.
+:::
+
+::: {.aside}
 ```{r}
 #| label: qr
 #| fig-width: 2.4
@@ -303,19 +248,9 @@ par(mar = c(0, 0, 0, 0))
 plot(qrcode::qr_code("https://github.com/Global-Health-Engineering/ghedata"))
 ```
 
-```{=typst}
-    #v(-3mm)
-    #text(size: 21pt, fill: ink2)[github.com/Global-Health-Engineering/ghedata]
-  ],
-)
-]
-#v(1fr)
-
-// ---- Footer ----------------------------------------------------------------
-#line(length: 100%, stroke: 1.2pt + hair)
-#v(-3mm)
-#grid(columns: (1fr, auto),
-  text(size: 22pt, fill: ink2)[Contact: name\@example.org · Licence: CC BY 4.0],
-  text(size: 22pt, fill: ink2)[Preview: placeholder text and toy data],
-)
-```
+::: {.note}
+github.com/Global-Health-Engineering/ghedata
+:::
+:::
+::::
+:::::
