@@ -8,11 +8,9 @@ author:
   - name: Lars Schöbitz
     affiliations: "Global Health Engineering, ETH Zurich"
   - name: Colin Walder
-    affiliations: "No affiliation"
   - name: Elizabeth Tilley
     affiliations: "Global Health Engineering, ETH Zurich"
-event: "Data Stewardship Symposium, 9 December 2026"
-takeaway: "Citations are too shallow to guide real decisions. Groups need Research Intelligence, which means collecting and analyzing data across the full lifecycle of their research."
+takeaway: "Citations alone are not enough to show how a research group works. Research Intelligence fills the gap: collect and analyse the data your own research leaves behind."
 logos:
   - path: img/eth-logo.svg
     width: 105mm
@@ -79,7 +77,6 @@ p1 <- proposals |>
                           submitted = "Awaiting answer", withdrawn = "Withdrawn"),
          outcome = factor(outcome, levels = c("Withdrawn", "Awaiting answer", "Rejected", "Accepted")))
 p1_tot <- count(p1, submitted_year)
-steward <- filter(p1, lead_data_steward)
 
 # G6: commits by group member, and who took a workshop
 g6 <- github_commits_by_person |>
@@ -94,19 +91,20 @@ g6_top <- max(g6$commits)
 ::: {.col}
 # Why measure
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+Citations measure the influence of papers, but they say little about other outputs of a research group such as code, data, teaching or success rate of proposals.
 
--   Ut enim ad minim veniam, quis nostrud exercitation ullamco.
--   Duis aute irure dolor in reprehenderit in voluptate velit.
--   Excepteur sint occaecat cupidatat non proident.
+-   Research leaves metadata as a side effect: commits, deposits, supervision records, proposals.
+-   This data is granular, and the group holds it.
+-   Turned into indicators, it informs decisions on training, supervision and funding.
+-   It only works with the professor on board: the group lead decides which questions matter and acts on the answers.
 :::
 
 ::: {.col}
 # What and how to measure
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+Start from the questions the group wants answered, then look beyond the traditional sources. Scripts fetch GitHub and Zenodo through their APIs; supervision and proposals come from tables the group keeps by hand. Identifiers join the sources: ORCID, DOI, GitHub organisation, Zenodo community.
 
-::: {.flow sources="People, Outputs, Proposals, GitHub, Zenodo" hub="ghedata" hub-note="R package, one table per source" outputs="Plots, Indicators"}
+::: {.flow sources="People, Outputs, Proposals, GitHub, Zenodo" hub="ghedata" hub-note="R package, one table per source. Collection and preprocessing are automated." outputs="Plots, Indicators"}
 :::
 :::
 ::::
@@ -138,11 +136,11 @@ students |>
 Source: ghedata, table people. Counts projects started, not completed. 2026 is a partial year (to November).
 :::
 
-**What we changed:** duis aute irure dolor in reprehenderit in voluptate velit esse cillum.
+**Decision it informs:** how much onboarding and data management support to plan for each semester.
 :::
 
 ::: {.col}
-## `r sum(p1$status == "accepted")` of `r nrow(p1)` proposals accepted, including all `r nrow(steward)` led by the data steward
+## `r sum(p1$status == "accepted")` of `r nrow(p1)` proposals accepted, bringing CHF `r format(round(sum(p1$budget_chf[p1$status == "accepted"]) / 1e6, 1), nsmall = 1)` million
 
 ```{r}
 #| label: plot-p1
@@ -164,21 +162,21 @@ p1 |>
 ```
 
 ::: {.note}
-Source: ghedata, table proposals. `r sum(p1$status == "submitted")` proposals still await an answer. 2026 is a partial year (to November).
+Source: ghedata, table proposals. Funding is the budget requested in the accepted proposals, converted to CHF. `r sum(p1$status == "submitted")` proposals still await an answer. 2026 is a partial year (to November).
 :::
 
-**What we changed:** excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.
+**Decision it informs:** which calls to answer, and how many proposals a year the group can sustain.
 :::
 ::::
 
 ---
 
-## `r nrow(g6_zero)` of the `r nrow(g6_part)` people who took a workshop have no commit since
+## `r nrow(g6_zero)` of the `r nrow(g6_part)` people who took a workshop have not made a commit since
 
 ```{r}
 #| label: plot-g6
 #| fig-width: 14.5
-#| fig-height: 4
+#| fig-height: 3.8
 #| out-width: 100%
 g6 |>
   transmute(person_rank,
@@ -199,7 +197,7 @@ g6 |>
            colour = ink2, size = lab_size, lineheight = 0.95, family = "Helvetica Neue") +
   annotate("text", x = 1.7, y = g6_top, hjust = 0, vjust = 1, colour = ink2, size = lab_size,
            family = "Helvetica Neue",
-           label = paste0("The data steward: ", round(100 * g6_top / sum(g6$commits)), "% of all commits")) +
+           label = paste0("One team member is responsible for ", round(100 * g6_top / sum(g6$commits)), "% of all commits")) +
   scale_fill_manual(values = c("With a coding-agent trailer" = pal[["orange"]],
                                "Without an agent trailer" = pal[["blue"]])) +
   scale_shape_manual(values = c("Took a workshop" = 16, "Ran the workshops" = 17)) +
@@ -212,29 +210,29 @@ g6 |>
 ```
 
 ::: {.note}
-Source: ghedata, table github_commits_by_person, `r format(g6$first_month[1], "%B %Y")` to `r format(g6$last_month[1], "%B %Y")`. One bar per person; workshop exercises are not counted. A participant is a person with commits in a training organisation, so the Git and the agent workshops are not told apart. The agent trailer is optional.
+Source: ghedata, table github_commits_by_person, `r format(g6$first_month[1], "%B %Y")` to `r format(g6$last_month[1], "%B %Y")`. One bar per person; workshop exercises are not counted. A participant is a person with commits in a training organisation.
 :::
 
-**What we changed:** ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+**Decision it informs:** whether one workshop is enough. Attendance does not show practice; commits do, so follow-up can go to the people who stopped.
 
 ::::: {.panel}
 # How to do it in your group
 
 :::: {.steps}
-::: {.step title="Lorem ipsum dolor"}
-Sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
+::: {.step title="Start from a question"}
+Agree with the group lead on a few indicators and the decisions they should inform.
 :::
 
-::: {.step title="Ut enim ad minim"}
-Veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.
+::: {.step title="Automate, then fill the gaps"}
+Fetch structured data through APIs with scripts. Keep plain tables of the data that no platform holds, such as supervision and proposals.
 :::
 
-::: {.step title="Duis aute irure"}
-Dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.
+::: {.step title="Link with identifiers"}
+Use ORCID and DOI. Keep the group's work in GitHub organisations and a Zenodo community, so it can be found and joined.
 :::
 
-::: {.step title="Excepteur sint"}
-Occaecat cupidatat non proident, sunt in culpa qui officia deserunt.
+::: {.step title="Share, with care"}
+Name who maintains and who analyses. Publish the code. Clarify what personal data may be shared: here, people are numbered, not named.
 :::
 
 ::: {.aside}
