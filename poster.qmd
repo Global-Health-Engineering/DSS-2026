@@ -1,0 +1,321 @@
+---
+# A0 portrait poster, rendered to PDF with Typst: quarto render poster/poster.qmd
+# PREVIEW: all running text is lorem ipsum and all plots use the penguins toy data.
+lang: en
+format:
+  typst:
+    papersize: a0
+    margin:
+      x: 28mm
+      y: 26mm
+    mainfont: "Helvetica Neue"
+    fontsize: 29pt
+    fig-format: svg
+execute:
+  echo: false
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    dev: svglite
+---
+
+```{=typst}
+// ---- Colours and building blocks -------------------------------------------
+#let navy = rgb("#0f2a4a")
+#let accent = rgb("#257de0")
+#let ink = rgb("#191919")
+#let ink2 = rgb("#666666")
+#let tint = rgb("#f2f5f9")
+#let hair = rgb("#c9d1dc")
+#let gap = 11mm
+
+#set page(numbering: none)
+#set text(fill: ink, hyphenate: false, fallback: true, font: ("Helvetica Neue", "Arial"))
+#set par(justify: false, leading: 0.6em, spacing: 0.85em)
+
+// Section titles (#) and finding titles (##)
+#show heading.where(level: 1): it => block(above: 0pt, below: 8mm,
+  text(size: 46pt, weight: "bold", fill: navy, it.body))
+#show heading.where(level: 2): it => block(above: 0pt, below: 5mm,
+  text(size: 33pt, weight: "bold", fill: ink, it.body))
+
+// The one-sentence takeaway under the title
+#let takeaway(body) = block(width: 100%, fill: navy, inset: (x: 16mm, y: 12mm),
+  text(size: 52pt, weight: "medium", fill: white, body))
+
+// Plot captions: this is where each plot's limitation goes
+#let note(body) = block(above: 4mm, below: 5mm, text(size: 22pt, fill: ink2, body))
+
+// Tinted panel
+#let panel(body) = block(width: 100%, fill: tint, inset: 13mm, body)
+
+// Diagram pieces
+#let chip(body) = box(width: 100%, inset: (x: 5mm, y: 4.5mm), fill: white,
+  stroke: 1.2pt + hair, radius: 2mm, align(center, text(size: 25pt, body)))
+#let arrow = text(size: 54pt, fill: ink2, sym.arrow.r)
+
+// Numbered step for "How to do it in your group"
+#let step(n, title, body) = [
+  #box(width: 17mm, height: 17mm, radius: 50%, fill: accent,
+    align(center + horizon, text(size: 30pt, weight: "bold", fill: white, n)))
+  #v(1mm)
+  #text(weight: "bold", title)
+
+  #text(size: 25pt, body)
+]
+
+// ---- Header ----------------------------------------------------------------
+#grid(columns: (1fr, auto), column-gutter: 16mm, align: (left + horizon, right + horizon),
+  [
+    #text(size: 80pt, weight: "bold", fill: navy, par(leading: 0.28em)[
+      Research metadata: what a data steward can learn from measuring their own group])
+    #v(1mm)
+    #text(size: 34pt)[Author One#super[1], Author Two#super[1]] \
+    #text(size: 25pt, fill: ink2)[#super[1]Global Health Engineering, ETH Zurich · Data Stewardship Symposium, 9 December 2026]
+  ],
+  stack(spacing: 2mm,
+    image("img/eth-logo.svg", width: 105mm),
+    image("img/ghe-logo.svg", height: 70mm),
+  ),
+)
+#v(gap - 4mm)
+
+// ---- 1 Takeaway ------------------------------------------------------------
+#takeaway[
+```
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.
+
+```{=typst}
+]
+#v(gap - 4mm)
+
+// ---- 2 Why measure | 3 What and how to measure ------------------------------
+#grid(columns: (1fr, 1.35fr), column-gutter: gap, inset: 13mm, fill: tint,
+[
+```
+
+# Why measure
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+-   Ut enim ad minim veniam, quis nostrud exercitation ullamco.
+-   Duis aute irure dolor in reprehenderit in voluptate velit.
+-   Excepteur sint occaecat cupidatat non proident.
+
+```{=typst}
+],
+[
+```
+
+# What and how to measure
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+
+```{=typst}
+  #v(3mm)
+  #grid(columns: (1fr, auto, 1.1fr, auto, 1fr), column-gutter: 5mm, align: center + horizon,
+    stack(spacing: 3mm, chip[People], chip[Outputs], chip[Proposals], chip[GitHub], chip[Zenodo]),
+    arrow,
+    box(width: 100%, fill: navy, inset: (x: 6mm, y: 12mm), radius: 2mm,
+      align(center, text(fill: white)[#text(size: 34pt, weight: "bold")[ghedata] \ #text(size: 24pt)[R package, one table per source]])),
+    arrow,
+    stack(spacing: 3mm, chip[Plots], chip[Indicators]),
+  )
+],
+)
+#v(gap)
+```
+
+```{r}
+#| label: setup
+library(ggplot2)
+library(dplyr)
+
+# TOY DATA: datasets::penguins (R >= 4.5) stands in for the ghedata tables.
+toy <- datasets::penguins
+
+# Fixed categorical order, validated for colour-vision deficiency
+pal <- c(Adelie = "#257de0", Chinstrap = "#f47230", Gentoo = "#00b894")
+ink <- "#191919"
+ink2 <- "#666666"
+
+# Figures are drawn at half size and scaled 2x on the poster,
+# so base_size 14 prints at about 28 pt.
+theme_poster <- function(base_size = 14) {
+  theme_minimal(base_size = base_size, base_family = "Helvetica Neue") +
+    theme(
+      text = element_text(colour = ink),
+      axis.title = element_text(colour = ink2, size = rel(0.9)),
+      axis.text = element_text(colour = ink2),
+      panel.grid.minor = element_blank(),
+      panel.grid.major.x = element_blank(),
+      panel.grid.major.y = element_line(colour = "#e7e7e7", linewidth = 0.3),
+      legend.position = "top",
+      legend.justification = "left",
+      legend.title = element_blank(),
+      legend.text = element_text(colour = ink2, size = rel(0.95)),
+      legend.margin = margin(0, 0, 0, 0),
+      strip.text = element_text(face = "bold", hjust = 0, colour = ink, size = rel(1)),
+      plot.margin = margin(4, 8, 2, 2)
+    )
+}
+theme_set(theme_poster())
+```
+
+# Insights
+
+## Lorem ipsum dolor sit amet, consectetur adipiscing elit
+
+```{r}
+#| label: plot-centre
+#| fig-width: 14.5
+#| fig-height: 4.3
+#| out-width: 100%
+ggplot(toy, aes(flipper_len, body_mass)) +
+  geom_point(data = select(toy, -species), colour = "#dcdcdc", size = 1.6, na.rm = TRUE) +
+  geom_point(aes(fill = species), shape = 21, colour = "white", stroke = 0.4,
+             size = 2.8, show.legend = FALSE, na.rm = TRUE) +
+  facet_wrap(~species) +
+  scale_fill_manual(values = pal) +
+  scale_y_continuous(labels = scales::label_comma()) +
+  labs(x = "Flipper length (mm)", y = "Body mass (g)") +
+  theme(panel.spacing.x = unit(18, "pt"))
+```
+
+```{=typst}
+#note[
+```
+
+Toy data (Palmer penguins), not group data. Caveat for this plot goes here: lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+```{=typst}
+]
+```
+
+**What we changed:** ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+```{=typst}
+#v(2mm)
+#line(length: 100%, stroke: 1.2pt + hair)
+#v(2mm)
+#grid(columns: (1fr, 1fr), column-gutter: 16mm,
+[
+```
+
+## Sed do eiusmod tempor incididunt ut labore
+
+```{r}
+#| label: plot-left
+#| fig-width: 7
+#| fig-height: 3.9
+#| out-width: 100%
+toy |>
+  count(year, species) |>
+  ggplot(aes(factor(year), n, fill = species)) +
+  geom_col(width = 0.55, colour = "white", linewidth = 0.8) +
+  scale_fill_manual(values = pal) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+  labs(x = NULL, y = "Penguins observed")
+```
+
+```{=typst}
+#note[
+```
+
+Toy data (Palmer penguins). Caveat: lorem ipsum dolor sit amet, consectetur adipiscing.
+
+```{=typst}
+]
+```
+
+**What we changed:** duis aute irure dolor in reprehenderit in voluptate velit esse cillum.
+
+```{=typst}
+],
+[
+```
+
+## Quis nostrud exercitation ullamco laboris nisi
+
+```{r}
+#| label: plot-right
+#| fig-width: 7
+#| fig-height: 3.9
+#| out-width: 100%
+trend <- toy |>
+  group_by(year, species) |>
+  summarise(bill = mean(bill_len, na.rm = TRUE), .groups = "drop")
+
+ggplot(trend, aes(year, bill, colour = species)) +
+  geom_line(linewidth = 1.1) +
+  geom_point(shape = 21, fill = "white", size = 2.8, stroke = 1.1) +
+  # Direct labels at the line ends; Chinstrap and Gentoo are nudged apart
+  geom_text(data = filter(trend, year == max(year)),
+            aes(label = species, vjust = c(Adelie = 0.5, Chinstrap = 0, Gentoo = 1)[as.character(species)]),
+            colour = ink, hjust = 0, nudge_x = 0.07, size = 4.6,
+            family = "Helvetica Neue") +
+  scale_colour_manual(values = pal) +
+  scale_x_continuous(breaks = 2007:2009, expand = expansion(mult = c(0.06, 0.24))) +
+  labs(x = NULL, y = "Mean bill length (mm)")
+```
+
+```{=typst}
+#note[
+```
+
+Toy data (Palmer penguins). Caveat: lorem ipsum dolor sit amet, consectetur adipiscing.
+
+```{=typst}
+]
+```
+
+**What we changed:** excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.
+
+```{=typst}
+],
+)
+#v(gap - 3mm)
+
+// ---- 5 How to do it in your group ------------------------------------------
+#panel[
+```
+
+# How to do it in your group
+
+```{=typst}
+#grid(columns: (1fr, 1fr, 1fr, 1fr, 82mm), column-gutter: 11mm,
+  step("1", "Lorem ipsum dolor")[Sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.],
+  step("2", "Ut enim ad minim")[Veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.],
+  step("3", "Duis aute irure")[Dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.],
+  step("4", "Excepteur sint")[Occaecat cupidatat non proident, sunt in culpa qui officia deserunt.],
+  align(center)[
+```
+
+```{r}
+#| label: qr
+#| fig-width: 2.4
+#| fig-height: 2.4
+#| out-width: 100%
+# Requires the qrcode package: install.packages("qrcode")
+par(mar = c(0, 0, 0, 0))
+plot(qrcode::qr_code("https://github.com/Global-Health-Engineering/ghedata"))
+```
+
+```{=typst}
+    #v(-3mm)
+    #text(size: 21pt, fill: ink2)[github.com/Global-Health-Engineering/ghedata]
+  ],
+)
+]
+#v(1fr)
+
+// ---- Footer ----------------------------------------------------------------
+#line(length: 100%, stroke: 1.2pt + hair)
+#v(-3mm)
+#grid(columns: (1fr, auto),
+  text(size: 22pt, fill: ink2)[Contact: name\@example.org · Licence: CC BY 4.0],
+  text(size: 22pt, fill: ink2)[Preview: placeholder text and toy data],
+)
+```
