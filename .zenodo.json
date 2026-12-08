@@ -1,0 +1,51 @@
+{
+  "title": "Research Intelligence: how a data steward can guide decisions by measuring their own group",
+  "upload_type": "poster",
+  "description": "<p>Poster presented at the ETH Zurich Data Stewardship Symposium, 9 December 2026.</p><p>Citations show the reach of papers, but they say little about how a research group works. Research leaves metadata behind as a side effect: commits, published datasets, supervision records and funding proposals. The Global Health Engineering group at ETH Zurich collects this metadata in the open <code>ghedata</code> R package and analyses it to inform decisions on training, supervision and which funding calls to apply for. The poster shows three such insights and four steps for doing the same in another group.</p><p>This record holds the source of the poster (Quarto and Typst), the code of its plots and the rendered PDF.</p>",
+  "creators": [
+    {
+      "name": "Clavijo Daza, Adriana",
+      "affiliation": "Global Health Engineering, ETH Zurich",
+      "orcid": "0009-0002-0589-2274"
+    },
+    {
+      "name": "Schöbitz, Lars",
+      "affiliation": "Global Health Engineering, ETH Zurich",
+      "orcid": "0000-0003-2196-5015"
+    },
+    {
+      "name": "Walder, Colin",
+      "orcid": "0009-0006-0969-1954"
+    },
+    {
+      "name": "Tilley, Elizabeth",
+      "affiliation": "Global Health Engineering, ETH Zurich",
+      "orcid": "0000-0002-2095-9724"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "communities": [
+    {
+      "identifier": "ghe-ethz"
+    }
+  ],
+  "keywords": [
+    "data stewardship",
+    "research intelligence",
+    "research metadata",
+    "automation",
+    "impact measurement"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Global-Health-Engineering/ghedata",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    }
+  ],
+  "conference_title": "ETH Zurich Data Stewardship Symposium 2026",
+  "conference_dates": "9 December 2026",
+  "conference_place": "Zurich, Switzerland"
+}
