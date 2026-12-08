@@ -7,8 +7,8 @@ group works. Research leaves metadata behind as a side effect: commits,
 published datasets, supervision records and funding proposals. The Global
 Health Engineering group at ETH Zurich collects this metadata in the open
 [`ghedata`](https://github.com/Global-Health-Engineering/ghedata) R package
-and turns it into indicators that inform decisions on training, supervision
-and which funding calls to apply for. The poster shows three such insights and
+and analyses it to inform decisions on training, supervision and which
+funding calls to apply for. The poster shows three such insights and
 four steps for doing the same in another group.
 
 ## Rendering the poster
