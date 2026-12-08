@@ -106,7 +106,7 @@ g6_top <- max(g6$commits)
 Citations measure the influence of papers, but they say little about a research group's processes, practices and other outputs.
 
 - Research leaves granular and accessible metadata as a side effect: commits, deposits, supervision records, proposals.
-- Analysed and plotted, this metadata show where training and supervision efforts are needed, and which funding calls are worth applying for.
+- Analysed and plotted, this metadata shows where training and supervision efforts are needed, and which funding calls are worth applying for.
 :::
 
 ::: {.col}
