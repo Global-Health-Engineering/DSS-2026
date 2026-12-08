@@ -103,7 +103,7 @@ g6_top <- max(g6$commits)
 ::: {.col}
 # Why measure
 
-Citations measure the influence of papers, but they say little about a research group's processes, practices and other outputs such as code, data, teaching and training, or proposals success.
+Citations measure the influence of papers, but they say little about a research group's processes, practices and other outputs.
 
 - Research leaves granular and accessible metadata as a side effect: commits, deposits, supervision records, proposals.
 - Analysed and plotted, this metadata show where training and supervision efforts are needed, and which funding calls are worth applying for.
@@ -122,6 +122,10 @@ Citations measure the influence of papers, but they say little about a research 
 :::: {.cols}
 ::: {.col}
 ## Student projects grew from `r s1_tot$n[s1_tot$year == 2022]` in 2022 to `r s1_tot$n[s1_tot$year == 2025]` in 2025
+
+::: {.decision}
+**Decision it informs:** how much onboarding and data management support to plan for each semester.
+:::
 
 ```{r}
 #| label: plot-s1
@@ -143,14 +147,14 @@ students |>
 ::: {.note}
 Source: ghedata, table people. Counts refer to projects started, not completed. 2026 is a partial year (to November).
 :::
-
-::: {.decision}
-**Decision it informs:** how much onboarding and data management support to plan for each semester.
-:::
 :::
 
 ::: {.col}
 ## Half of the `r nrow(p6_acc)` accepted proposals asked for CHF `r format(median(p6_acc$budget_chf), big.mark = ",", scientific = FALSE)` or less
+
+::: {.decision}
+**Decision it informs:** which calls to apply for. Only `r sum(p6_large$outcome == "Accepted")` of the `r nrow(p6_large)` decided requests above CHF `r format(p6_cut, big.mark = ",", scientific = FALSE)` were accepted.
+:::
 
 ```{r}
 #| label: plot-p6
@@ -176,16 +180,16 @@ ggplot(p6, aes(submitted_year, budget_chf)) +
 ::: {.note}
 Source: ghedata, table proposals. One dot per proposal; budget requested, converted to CHF, on a log scale. `r sum(is.na(p1$budget_chf))` proposals without a budget are left out. 2026 is a partial year (to November).
 :::
-
-::: {.decision}
-**Decision it informs:** which calls to apply for. Only `r sum(p6_large$outcome == "Accepted")` of the `r nrow(p6_large)` decided requests above CHF `r format(p6_cut, big.mark = ",", scientific = FALSE)` were accepted.
-:::
 :::
 ::::
 
 ---
 
 ## `r nrow(g6_zero)` of the `r nrow(g6_part)` people who took training in Git+GitHub or agentic workflows have not made a commit since the workshop
+
+::: {.decision}
+**Decision it informs:** whether one workshop is enough. Attendance does not show practice; commits do, so follow-up can go to the people who stopped.
+:::
 
 ```{r}
 #| label: plot-g6
@@ -225,10 +229,6 @@ g6 |>
 
 ::: {.note}
 Source: ghedata, table github_commits_by_person, `r format(g6$first_month[1], "%B %Y")` to `r format(g6$last_month[1], "%B %Y")`. One bar per person; workshop exercises are not counted. A participant is a person with commits in a training organisation.
-:::
-
-::: {.decision}
-**Decision it informs:** whether one workshop is enough. Attendance does not show practice; commits do, so follow-up can go to the people who stopped.
 :::
 
 ::::: {.panel}
