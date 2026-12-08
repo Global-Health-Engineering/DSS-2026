@@ -1,7 +1,7 @@
 // A0 portrait poster for Quarto (format: ghe-poster-typst).
 // The document's YAML fills the header, takeaway and footer; the body is
 // markdown, laid out with the divs that poster.lua turns into the functions
-// below (.cols/.col, .panel, .note, .flow, .steps/.step/.aside).
+// below (.cols/.col, .panel, .note, .decision, .flow, .steps/.step/.aside).
 
 // ---- Colours and spacing ----------------------------------------------------
 #let navy = rgb("#0f2a4a")
