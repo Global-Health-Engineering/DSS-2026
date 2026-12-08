@@ -126,7 +126,7 @@ Citations measure the influence of papers, but they say little about a research 
 ```{r}
 #| label: plot-s1
 #| fig-width: 7
-#| fig-height: 4.1
+#| fig-height: 4
 #| out-width: 100%
 students |>
   count(year, kind) |>
@@ -155,7 +155,7 @@ Source: ghedata, table people. Counts refer to projects started, not completed. 
 ```{r}
 #| label: plot-p6
 #| fig-width: 7
-#| fig-height: 4.1
+#| fig-height: 4
 #| out-width: 100%
 ggplot(p6, aes(submitted_year, budget_chf)) +
   geom_segment(data = p6_med, aes(x = 2020.6, xend = 2026.5, y = med, yend = med, colour = outcome),
@@ -190,7 +190,7 @@ Source: ghedata, table proposals. One dot per proposal; budget requested, conver
 ```{r}
 #| label: plot-g6
 #| fig-width: 12
-#| fig-height: 4.3
+#| fig-height: 4.1
 #| out-width: 83%
 g6 |>
   transmute(person_rank,

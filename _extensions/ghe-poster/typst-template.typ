@@ -34,7 +34,7 @@
   below: if tinted { gap } else { 0.85em },
   grid(
     columns: columns,
-    column-gutter: if tinted { gap } else { 16mm },
+    column-gutter: if tinted { gap } else { 26mm },
     inset: if tinted { 13mm } else { 0mm },
     fill: if tinted { tint } else { none },
     ..cells,
@@ -42,7 +42,7 @@
 )
 
 // A thin rule between plots (markdown: ---)
-#let horizontalrule = block(above: 5mm, below: 7mm, line(length: 100%, stroke: 1.2pt + hair))
+#let horizontalrule = block(above: 16mm, below: 18mm, line(length: 100%, stroke: 1.2pt + hair))
 
 // Flow diagram: sources -> hub -> outputs
 // sources is a list of groups, each a (label, items) pair; an empty label
