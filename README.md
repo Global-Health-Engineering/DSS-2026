@@ -1,5 +1,7 @@
 # Research Intelligence: how a data steward can guide decisions by measuring their own group
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24977658.svg)](https://doi.org/10.5281/zenodo.24977658)
+
 Poster for the ETH Zurich Data Stewardship Symposium, 9 December 2026.
 
 Citations show the reach of papers, but they say little about how a research
@@ -21,6 +23,16 @@ quarto render poster.qmd
 ```
 
 All numbers and plots are computed from `ghedata` when the poster is rendered.
+
+## How to cite
+
+Clavijo Daza, A., Schöbitz, L., Walder, C., & Tilley, E. (2026). *Research
+Intelligence: how a data steward can guide decisions by measuring their own
+group*. Poster presented at the ETH Zurich Data Stewardship Symposium 2026.
+Zenodo. <https://doi.org/10.5281/zenodo.24977658>
+
+The DOI always points to the latest version of the poster. Citation metadata
+is also in [CITATION.cff](CITATION.cff).
 
 ## Licence
 
