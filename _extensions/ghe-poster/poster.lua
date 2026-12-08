@@ -4,6 +4,8 @@
 --   ::: {.cols widths="1,1.35" .tinted}   columns side by side; children are .col
 --   ::: {.panel}                          tinted panel across the full width
 --   ::: {.note}                           small grey print (plot captions)
+--   ::: {.decision}                       highlighted box under a plot: the
+--                                         decision the finding informs
 --   ::: {.flow sources="A, B" hub="X" hub-note="..." outputs="C, D"}   diagram
 --       sources can be grouped under labels: sources="Label: A, B; Other label: C"
 --       optional join="ORCID, DOI" join-label="Joined by identifiers" adds a
@@ -60,6 +62,10 @@ end
 function Div(el)
   if el.classes:includes("note") then
     return wrap("#note[", el.content, "]")
+  end
+
+  if el.classes:includes("decision") then
+    return wrap("#decision[", el.content, "]")
   end
 
   if el.classes:includes("panel") then

@@ -17,6 +17,14 @@
 // Plot captions and other small print: where each plot's limitation goes
 #let note(body) = block(above: 4mm, below: 5mm, text(size: 22pt, fill: ink2, body))
 
+// The decision a finding informs: a pale blue box with an accent bar on the
+// left; bold text inside (the label) takes the accent colour
+#let decision(body) = block(width: 100%, above: 5mm, below: 6mm, fill: rgb("#e9f2fc"),
+  stroke: (left: 2.5mm + accent), inset: (left: 9mm, right: 7mm, y: 5.5mm), {
+    show strong: set text(fill: rgb("#1a5fb4"))
+    body
+  })
+
 // Tinted panel across the full width
 #let panel(body) = block(width: 100%, fill: tint, inset: 13mm, above: gap, below: gap, body)
 
