@@ -5,6 +5,9 @@
 --   ::: {.panel}                          tinted panel across the full width
 --   ::: {.note}                           small grey print (plot captions)
 --   ::: {.flow sources="A, B" hub="X" hub-note="..." outputs="C, D"}   diagram
+--       sources can be grouped under labels: sources="Label: A, B; Other label: C"
+--       optional join="ORCID, DOI" join-label="Joined by identifiers" adds a
+--       dashed box under the sources
 --   ::: {.steps}                          numbered steps; children are .step
 --                                         (with a title attribute) and one
 --                                         optional .aside as the last column
@@ -34,6 +37,20 @@ local function str_tuple(s)
   return "(" .. table.concat(items, " ") .. ")"
 end
 
+-- "Label: A, B; Other: C" -> (("Label", ("A", "B",)), ("Other", ("C",)),)
+-- A group without a colon gets an empty label.
+local function group_tuple(s)
+  local groups = {}
+  for part in (s or ""):gmatch("[^;]+") do
+    local label, items = part:match("^%s*(.-)%s*:%s*(.*)$")
+    if not label then
+      label, items = "", part
+    end
+    groups[#groups + 1] = "(" .. str(label) .. ", " .. str_tuple(items) .. "),"
+  end
+  return "(" .. table.concat(groups, " ") .. ")"
+end
+
 local function children(el, class)
   return el.content:filter(function(b)
     return b.t == "Div" and b.classes:includes(class)
@@ -51,8 +68,9 @@ function Div(el)
 
   if el.classes:includes("flow") then
     local a = el.attributes
-    return raw("#flow(sources: " .. str_tuple(a.sources) .. ", hub: " .. str(a.hub or "")
-      .. ", hub-note: " .. str(a["hub-note"] or "") .. ", outputs: " .. str_tuple(a.outputs) .. ")")
+    return raw("#flow(sources: " .. group_tuple(a.sources) .. ", hub: " .. str(a.hub or "")
+      .. ", hub-note: " .. str(a["hub-note"] or "") .. ", outputs: " .. str_tuple(a.outputs)
+      .. ", join: " .. str_tuple(a.join) .. ", join-label: " .. str(a["join-label"] or "") .. ")")
   end
 
   if el.classes:includes("cols") then

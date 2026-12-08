@@ -37,17 +37,33 @@
 #let horizontalrule = block(above: 5mm, below: 7mm, line(length: 100%, stroke: 1.2pt + hair))
 
 // Flow diagram: sources -> hub -> outputs
+// sources is a list of groups, each a (label, items) pair; an empty label
+// draws the items without a heading. join adds a dashed box under the
+// sources that names what links them.
 #let chip(body) = box(width: 100%, inset: (x: 5mm, y: 4.5mm), fill: white,
   stroke: 1.2pt + hair, radius: 2mm, align(center, text(size: 25pt, body)))
 #let flow-arrow = text(size: 54pt, fill: ink2, sym.arrow.r)
-#let flow(sources: (), hub: "", hub-note: "", outputs: ()) = block(above: 8mm, grid(
-  columns: (1fr, auto, 1.1fr, auto, 1fr), column-gutter: 5mm, align: center + horizon,
-  stack(spacing: 3mm, ..sources.map(chip)),
+#let flow-group(group) = {
+  let (label, items) = group
+  let cells = items.map(chip)
+  if label != "" {
+    cells.insert(0, align(left, text(size: 22pt, weight: "bold", fill: ink2, label)))
+  }
+  stack(spacing: 3mm, ..cells)
+}
+#let flow(sources: (), hub: "", hub-note: "", outputs: (), join: (), join-label: "") = block(above: 8mm, grid(
+  columns: (1fr, 19mm, 1.1fr, 19mm, 1fr), column-gutter: 5mm, row-gutter: 6mm, align: center + horizon,
+  stack(spacing: 6mm, ..sources.map(flow-group)),
   flow-arrow,
   box(width: 100%, fill: navy, inset: (x: 6mm, y: 12mm), radius: 2mm,
     align(center, text(fill: white)[#text(size: 34pt, weight: "bold", hub) \ #text(size: 24pt, hub-note)])),
   flow-arrow,
   stack(spacing: 3mm, ..outputs.map(chip)),
+  ..if join.len() > 0 {
+    (box(width: 100%, inset: (x: 5mm, y: 4.5mm), radius: 2mm,
+      stroke: (paint: ink2, thickness: 1.2pt, dash: "dashed"),
+      text(size: 25pt)[#text(fill: ink2, join-label) \ #text(weight: "bold", join.join(" · "))]),)
+  },
 ))
 
 // Numbered steps in a row, with an optional narrow column at the end (aside)
@@ -107,7 +123,7 @@
   // The one-sentence takeaway
   if takeaway != none {
     block(width: 100%, fill: navy, inset: (x: 16mm, y: 12mm), above: gap - 4mm, below: gap - 4mm,
-      text(size: 52pt, weight: "medium", fill: white, takeaway))
+      text(size: 46pt, weight: "medium", fill: white, takeaway))
   }
 
   body
