@@ -9,7 +9,7 @@
 --   ::: {.flow sources="A, B" hub="X" hub-note="..." outputs="C, D"}   diagram
 --       sources can be grouped under labels: sources="Label: A, B; Other label: C"
 --       optional join="ORCID, DOI" join-label="Joined by identifiers" adds a
---       dashed box under the sources
+--       dashed box under the hub
 --   ::: {.steps}                          numbered steps; children are .step
 --                                         (with a title attribute) and one
 --                                         optional .aside as the last column

@@ -46,8 +46,8 @@
 
 // Flow diagram: sources -> hub -> outputs
 // sources is a list of groups, each a (label, items) pair; an empty label
-// draws the items without a heading. join adds a dashed box under the
-// sources that names what links them.
+// draws the items without a heading. join adds a dashed box under the hub
+// that names what links the sources.
 #let chip(body) = box(width: 100%, inset: (x: 5mm, y: 4.5mm), fill: white,
   stroke: 1.2pt + hair, radius: 2mm, align(center, text(size: 25pt, body)))
 #let flow-arrow = text(size: 54pt, fill: ink2, sym.arrow.r)
@@ -59,20 +59,21 @@
   }
   stack(spacing: 3mm, ..cells)
 }
-#let flow(sources: (), hub: "", hub-note: "", outputs: (), join: (), join-label: "") = block(above: 8mm, grid(
-  columns: (1fr, 19mm, 1.1fr, 19mm, 1fr), column-gutter: 5mm, row-gutter: 6mm, align: center + horizon,
-  stack(spacing: 6mm, ..sources.map(flow-group)),
-  flow-arrow,
-  box(width: 100%, fill: navy, inset: (x: 6mm, y: 12mm), radius: 2mm,
-    align(center, text(fill: white)[#text(size: 34pt, weight: "bold", hub) \ #text(size: 24pt, hub-note)])),
-  flow-arrow,
-  stack(spacing: 3mm, ..outputs.map(chip)),
-  ..if join.len() > 0 {
-    (box(width: 100%, inset: (x: 5mm, y: 4.5mm), radius: 2mm,
-      stroke: (paint: ink2, thickness: 1.2pt, dash: "dashed"),
-      text(size: 25pt)[#text(fill: ink2, join-label) \ #text(weight: "bold", join.join(" · "))]),)
-  },
-))
+#let flow(sources: (), hub: "", hub-note: "", outputs: (), join: (), join-label: "") = {
+  let hub-box = box(width: 100%, fill: navy, inset: (x: 6mm, y: 12mm), radius: 2mm,
+    align(center, text(fill: white)[#text(size: 34pt, weight: "bold", hub) \ #text(size: 24pt, hub-note)]))
+  let join-box = box(width: 100%, inset: (x: 5mm, y: 4.5mm), radius: 2mm,
+    stroke: (paint: ink2, thickness: 1.2pt, dash: "dashed"),
+    text(size: 25pt)[#text(fill: ink2, join-label) \ #text(weight: "bold", join.join(" · "))])
+  block(above: 8mm, grid(
+    columns: (1fr, 19mm, 1.1fr, 19mm, 1fr), column-gutter: 5mm, align: center + horizon,
+    stack(spacing: 6mm, ..sources.map(flow-group)),
+    flow-arrow,
+    if join.len() > 0 { stack(spacing: 5mm, hub-box, join-box) } else { hub-box },
+    flow-arrow,
+    stack(spacing: 3mm, ..outputs.map(chip)),
+  ))
+}
 
 // Numbered steps in a row, with an optional narrow column at the end (aside)
 #let poster-step(n, title, body) = [

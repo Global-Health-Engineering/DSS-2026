@@ -190,7 +190,7 @@ Source: ghedata, table proposals. One dot per proposal; budget requested, conver
 ```{r}
 #| label: plot-g6
 #| fig-width: 12
-#| fig-height: 3.5
+#| fig-height: 4.3
 #| out-width: 83%
 g6 |>
   transmute(person_rank,
