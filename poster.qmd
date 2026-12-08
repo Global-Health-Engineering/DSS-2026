@@ -16,7 +16,7 @@ logos:
     width: 105mm
   - path: img/ghe-logo.svg
     height: 70mm
-contact: "ghe.ethz.ch · Licence: CC BY 4.0"
+contact: "DOI: 10.5281/zenodo.24977658 · Licence: CC BY 4.0"
 footer-note: "Data Stewardship Symposium, 9 December 2026"
 format: ghe-poster-typst
 ---
