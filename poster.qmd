@@ -112,9 +112,7 @@ Citations measure the influence of papers, but they say little about a research 
 ::: {.col}
 # What and how to measure
 
-Start from the questions the group wants answered, then look beyond the traditional sources. Scripts fetch GitHub and Zenodo through their APIs; supervision and proposals come from tables the group keeps by hand. Identifiers join the sources: ORCID, DOI, GitHub organisation, Zenodo community.
-
-::: {.flow sources="People, Outputs, Proposals, GitHub, Zenodo" hub="ghedata" hub-note="R package, one table per source. Collection and preprocessing are automated." outputs="Plots, Indicators"}
+::: {.flow sources="Kept by hand: People, Outputs, Proposals; Fetched through APIs: GitHub, Zenodo" hub="ghedata" hub-note="R package, one table per source. Preprocessing is automated." outputs="Plots, Indicators" join="ORCID, DOI" join-label="Joined by identifiers:"}
 :::
 :::
 ::::
