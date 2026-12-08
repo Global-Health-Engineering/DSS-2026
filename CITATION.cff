@@ -1,0 +1,63 @@
+cff-version: 1.2.0
+message: "If you use this poster or its code, please cite it as below."
+title: "Research Intelligence: how a data steward can guide decisions by measuring their own group"
+abstract: >-
+  Poster presented at the ETH Zurich Data Stewardship Symposium, 9 December
+  2026. Research leaves metadata behind as a side effect: commits, published
+  datasets, supervision records and funding proposals. The Global Health
+  Engineering group at ETH Zurich collects this metadata in the open ghedata
+  R package and analyses it to inform decisions on training, supervision and
+  which funding calls to apply for.
+authors:
+  - family-names: "Clavijo Daza"
+    given-names: "Adriana"
+    affiliation: "Global Health Engineering, ETH Zurich"
+    orcid: "https://orcid.org/0009-0002-0589-2274"
+  - family-names: "Schöbitz"
+    given-names: "Lars"
+    affiliation: "Global Health Engineering, ETH Zurich"
+    orcid: "https://orcid.org/0000-0003-2196-5015"
+  - family-names: "Walder"
+    given-names: "Colin"
+    orcid: "https://orcid.org/0009-0006-0969-1954"
+  - family-names: "Tilley"
+    given-names: "Elizabeth"
+    affiliation: "Global Health Engineering, ETH Zurich"
+    orcid: "https://orcid.org/0000-0002-2095-9724"
+doi: "10.5281/zenodo.24977658"
+date-released: "2026-12-08"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/Global-Health-Engineering/poster-dss-2026"
+keywords:
+  - "data stewardship"
+  - "research intelligence"
+  - "research metadata"
+  - "automation"
+  - "impact measurement"
+preferred-citation:
+  type: generic
+  title: "Research Intelligence: how a data steward can guide decisions by measuring their own group"
+  authors:
+    - family-names: "Clavijo Daza"
+      given-names: "Adriana"
+      affiliation: "Global Health Engineering, ETH Zurich"
+      orcid: "https://orcid.org/0009-0002-0589-2274"
+    - family-names: "Schöbitz"
+      given-names: "Lars"
+      affiliation: "Global Health Engineering, ETH Zurich"
+      orcid: "https://orcid.org/0000-0003-2196-5015"
+    - family-names: "Walder"
+      given-names: "Colin"
+      orcid: "https://orcid.org/0009-0006-0969-1954"
+    - family-names: "Tilley"
+      given-names: "Elizabeth"
+      affiliation: "Global Health Engineering, ETH Zurich"
+      orcid: "https://orcid.org/0000-0002-2095-9724"
+  year: 2026
+  month: 12
+  doi: "10.5281/zenodo.24977658"
+  publisher:
+    name: "Zenodo"
+  conference:
+    name: "ETH Zurich Data Stewardship Symposium 2026"
+  notes: "Poster"
